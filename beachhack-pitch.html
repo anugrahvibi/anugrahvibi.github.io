@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+(() => {
+  let theme = "dark";
+  try { theme = localStorage.getItem("portfolio-theme") === "light" ? "light" : "dark"; } catch (_) {}
+  document.documentElement.dataset.theme = theme;
+})();
+</script>
+<title>BeachHack pitch | Anugrah Vibi</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://api.fontshare.com">
+<link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+<link rel="preload" href="https://cdn.fontshare.com/wf/TTX2Z3BF3P6Y5BQT3IV2VNOK6FL22KUT/7QYRJOI3JIMYHGY6CH7SOIFRQLZOLNJ6/KFIAZD4RUMEZIYV6FQ3T3GP5PDBDB6JY.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="https://cdn.fontshare.com/wf/P2LQKHE6KA6ZP4AAGN72KDWMHH6ZH3TA/ZC32TK2P7FPS5GFTL46EU6KQJA24ZYDB/7AHDUZ4A7LFLVFUIFSARGIWCRQJHISQP.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="https://cdn.fontshare.com/wf/LAFFD4SDUCDVQEXFPDC7C53EQ4ZELWQI/PXCT3G6LO6ICM5I3NTYENYPWJAECAWDD/GHM6WVH6MILNYOOCXHXB5GTSGNTMGXZR.woff2" as="font" type="font/woff2" crossorigin>
+<link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./portfolio.css?v=timeline-text">
+</head>
+<body>
+<div class="pond-backdrop" aria-hidden="true"><canvas class="pond-canvas"></canvas></div>
+<nav class="site-nav" aria-label="Main navigation" data-koi-avoid><a href="./" data-page="home">Home</a><a href="./projects" data-page="projects">Projects</a><a href="./timeline" data-page="timeline">Timeline</a><button class="theme-toggle" type="button" aria-label="Switch to light mode" title="Switch to light mode" data-koi-ignore></button></nav>
+<main>
+<div class="timeline-c" data-koi-avoid>
+  <a class="timeline-c-back" href="./timeline#beachhack-h4c">← BeachHack story</a>
+  <p class="timeline-c-date">2026 · 01</p>
+  <h1>Our BeachHack pitch</h1>
+  <p><em>The pitch we prepared at the time. These were our team’s claims and ambitions for the project.</em></p>
+  <p>Imagine you’re an engineer at 3 a.m. Your phone is screaming. You have 500 alerts from 50 microservices. A very good example of <strong>alert fatigue</strong>. Right now, companies are paying engineers six figures to be “smart monkeys”, manually connecting the dots between a random GitHub deployment and a CPU spike. It’s slow, it’s expensive, and by the time you find the root cause, your company’s net worth just dropped in the millions. The CFO is seeing red, not because of the tech, but because of the <strong>burn</strong>.</p>
+  <p>Enter our system. We don’t just show you the fire; we show you the <strong>match</strong> that lit it and the <strong>trail of gasoline</strong> leading to your other services.</p>
+  <p>Let me start with an example. When the hackathon began, Pranav sir addressed us. The first question he asked was, “Do you know which company leads the field you are currently choosing as the problem statement?” Initially, our answer was, “No, sir, we don’t.”</p>
+  <p>He left, and our team went a bit deeper. The company that caught our eye was Dynatrace, literally answering every question in the problem statement. But I have a question: if a company already solved everything given in the problem statement, why did they give it as a problem statement?</p>
+  <p>And hence comes a highly intelligent cloud and DevOps system: a decision intelligence layer that sits above your telemetry.</p>
+  <p>Dynatrace, Datadog, New Relic — they’re exceptional at telling you what broke. But nobody tells you what <em>will</em> break, what it will cost, and what to fix first.</p>
+  <p>The hackathon problem exists because even billion-dollar observability platforms are reactive. They see the smoke. We predict the fire.</p>
+  <p>Every engineer in this room has lived the “telemetry trap.” You have thousands of logs, metrics, and alerts from cloud systems, but more data hasn’t led to more clarity. It’s led to <strong>alert fatigue</strong>.</p>
+  <p>Right now, when a system breaks, we act like forensic investigators. We manually correlate deployments to CPU spikes. We guess. It’s slow, it’s expensive, and your CFO is losing sleep over cost inefficiencies.</p>
+  <p>Our solution isn’t another dashboard. It’s a decision engine.</p>
+  <p><strong>It does three things we presented as a combined approach:</strong></p>
+  <ol>
+    <li><strong>Signal intelligence</strong> cuts 1,000 alerts down to the five that actually matter, ranked by business impact.</li>
+    <li><strong>Change correlation</strong> automatically connects deployments to performance drops and cost spikes within minutes.</li>
+    <li><strong>Predictive blast radius</strong> shows which services will fail next based on current degradation trends.</li>
+  </ol>
+  <h2>The category play</h2>
+  <p>“We’re not building a better monitoring tool. We’re creating a new category within this multibillion-dollar industry.”</p>
+  <h2>The market hook</h2>
+  <p>“This is a product, not a service, so we market it that way.”</p>
+  <p>At the end of the day, we didn’t build this to show off our ML models. We built this so the next time a system starts to degrade, the engineer doesn’t have to guess. They have the map. They have the cause. They have the fix. We’re not just saving systems; we’re saving the people who run them.</p>
+  <p>We’re not making DevOps easier. We’re making it predictive. And that changes everything.</p>
+  <h2>Why existing tools fail despite their scale</h2>
+  <p>This was our framing for judges asking about competition:</p>
+  <p>“Dynatrace has 10,000 engineers and billions in revenue. But they’re optimized for a different job:</p>
+  <ul><li><strong>Their lens:</strong> What’s happening right now in production?</li><li><strong>Our lens:</strong> What will happen next, and what caused what?”</li></ul>
+  <p>To solve this, we don’t just dump raw data. We curate intelligence.</p>
+  <ul>
+    <li><strong>The pipeline:</strong> Nidhin will show you how we ingest Prometheus noise and use PostgreSQL to format it into structured telemetry signals.</li>
+    <li><strong>The intelligence:</strong> Athul will explain our dual-model approach. Model 1 identifies the risk, and Model 2 classifies the incident — whether it’s a memory leak or a bad deployment — before it becomes a catastrophe.</li>
+  </ul>
+  <p>In 2026, cloud systems don’t fail suddenly — they slowly burn money until someone notices. What if we had the technology to know this earlier?</p>
+</div>
+</main>
+<script src="./assets/js/koi-pond.js" defer></script>
+<script src="./assets/js/portfolio-theme.js?v=timeline-pond" defer></script>
+<dialog class="image-lightbox" id="image-lightbox" aria-label="Expanded image viewer"><button class="image-lightbox-close" type="button" data-lightbox-close>Close</button><img alt=""></dialog>
+<script src="./assets/js/site-navigation.js?v=timeline-history" defer></script>
+<script src="./assets/js/image-lightbox.js" defer></script>
+</body></html>

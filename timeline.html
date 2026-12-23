@@ -29,6 +29,7 @@
   <section id="timeline-list" class="timeline-c-index" aria-labelledby="timeline-c-title" tabindex="-1">
     <h1 id="timeline-c-title">Timeline</h1>
     <ul role="list">
+      <li><time datetime="2026-01">2026 · 01</time><a href="#beachhack-h4c">BeachHack: five hours to turn it around</a></li>
       <li><time datetime="2025-12">2025 · 12</time><a href="#beginning-of-sentinel">Beginning of Sentinel AI</a></li>
       <li><time datetime="2025-12">2025 · 12</time><a href="#touchless-dispenser">Three nights, a lot of wires, and a working dispenser</a></li>
       <li><time datetime="2025-11">2025 · 11</time><a href="#first-hardware">My first experience with hardware</a></li>
@@ -44,6 +45,22 @@
       <li><time datetime="2020-07">2020 · 07</time><a href="#school">Joined Saint Ephrem Seminary Public School</a></li>
     </ul>
   </section>
+  <article id="beachhack-h4c" class="timeline-story-page" aria-labelledby="beachhack-h4c-title" tabindex="-1">
+    <a class="timeline-c-back" href="#timeline-list">← Timeline</a>
+    <p class="timeline-c-date"><time datetime="2026-01-30">2026 · 01 · 30 – 02 · 01</time></p>
+    <h1 id="beachhack-h4c-title">BeachHack: five hours to turn it around</h1>
+    <p>We got through the screening round, and we were just super excited for BeachHack. This was a big experience for us. It was an all-college event with students from every year, and I remember there being only three first-year teams in the whole thing.</p>
+    <p>Honestly, the BeachHack experience was just top-notch. I still remember my throat wasn’t doing great, and at 3 a.m. I wanted some warm water. They’d made a platform where we could order things, so I put in a request. The guy rushed over to me with warm water as soon as he could. I’ve never seen that kind of service at another hackathon, even at Push to Prod. The merch and the mentors were on a whole other level too.</p>
+    <p>The day before the event, we’d all gone to Bharat’s house because it was close to the venue. The problem statements had already been given to us, and both of our teams had prepared an idea. Even though we’d approached them differently, the two ideas were clashing. They were just too similar. So one team had to take the hit and move on, and guess what? We did.</p>
+    <p>I told Athul and the rest of my teammates, “Guys, just sleep. I’ll stay up all night and find a problem statement.” And that’s what I did. I spent hours with Claude, ChatGPT, Gemini, and NotebookLM, researching and trying to find something that would stick.</p>
+    <p>By almost 2 a.m., I had a very vague idea. It wasn’t properly defined yet, but I made a really detailed PRD and went to sleep. I think I got about three hours. The next morning, Athul woke up and the two of us sat down and worked through it until we had a problem statement we were happy with.</p>
+    <p>We focused on cloud and DevOps intelligence. We built Sentinel, a product aimed at predicting anomalies, managing large amounts of telemetry data, and estimating the blast radius of those anomalies.</p>
+    <p>The hackathon was 36 hours long, and after the night before, I was dead asleep that first night. The mentors came by while Athul was there, and we got really good feedback. But with about nine hours left, the second round of mentoring came around, and they pushed us to the ground. They told us our product was bad and wasn’t worth much.</p>
+    <p>Man, when you’ve spent something like 20 hours building something and you hear that it’s trash, it just beats you up. The whole team was at its lowest point. I still remember Emil coming to me and saying, “Dude, you know what? Let’s just do it.”</p>
+    <p>So we wrote down the points the mentors had mentioned, brought the team together, and tried to find a middle ground and solve the issues. And guess what? In five hours, we worked through everything they’d presented to us. We gave our pitch in the morning, and the judges later told us it was one of the best pitches they’d ever heard.</p>
+    <p>We got second place in the HackForChrist track, in an event full of students from every year of college. After everything that happened that night, that meant a lot to us.</p>
+    <p><a href="./beachhack-pitch.html">Read the BeachHack pitch →</a></p>
+  </article>
   <article id="beginning-of-sentinel" class="timeline-story-page" aria-labelledby="beginning-of-sentinel-title" tabindex="-1">
     <a class="timeline-c-back" href="#timeline-list">← Timeline</a>
     <p class="timeline-c-date"><time datetime="2025-12">2025 · 12</time></p>
@@ -54,6 +71,11 @@
     <p>Around this time, Claude was getting pretty famous. We moved from ChatGPT to Claude, and honestly, the move was amazing. We were asking Claude about problems that existed, and after almost two days of research, we came across a security problem. There were models on Hugging Face that could be backdoored, and we wanted to find a way to tell if a model had a backdoor. Very simple, right?</p>
     <p>And that was how Sentinel AI was born, my project. I spent the next two days using Claude Chat to build it. At the time, I was working in the chat, not a coding tool. I trained a model, set up a very small pipeline to inject trigger words and test the model, and wrote a basic reverse engineering script. That was the zero version of Sentinel.</p>
     <p>It’s still in the <a href="https://github.com/anugrahvibi/sentinel-ai">Sentinel AI repository</a>, so you can actually check it out. I eventually moved on from that first version, made a new repository, and made it way better. But this was the beginning, and remember, I made it at a stage when I didn’t even know what Git was.</p>
+    <p>Later on, we had the screening round and a meeting, and we spent almost a week researching everything about Sentinel AI. We were that thorough. I even looked up <a href="https://medium.com/codetodeploy/the-hackathon-insider-playbook-from-a-8x-winner-de83d138bab5">how to structure a pitch</a> while preparing.</p>
+    <p>In our screening pitch, we talked about how teams use pre-trained models and might assume that a model is safe just because it loads and passes basic tests. We wanted Sentinel AI to ask a different question: “If this model is hiding a backdoor, can we force it to reveal itself?”</p>
+    <p>Our idea was to test the model’s behaviour, starting with clean inputs and then searching for patterns that could change its output. The pitch described freezing the model’s weights, using gradients to search for candidate triggers, and comparing the results with the baseline. We imagined showing a risk score, trigger candidates, and a visual report. That was how we presented the idea at the time.</p>
+    <p>I also introduced our team in the pitch: I was working on deep learning and applied AI, Athul focused on applied machine learning, Nidhin handled full-stack work, and Emil Shain was on frontend and design. It was a small team, but we’d spent so much time preparing together.</p>
+    <p>Later, I met one of the judges and asked how our team had placed in the screening. He told me that our team and Bharat’s team were the top two, and that the gap between our scores and the rest of the teams was huge. It was honestly unimaginable to hear. We had prepared that much, and it showed.</p>
     <p>I’m so thankful that I continued working on the problem statement even after BeachHack. It has helped me move in ways I didn’t expect and find my dream domain.</p>
   </article>
   <article id="touchless-dispenser" class="timeline-story-page" aria-labelledby="touchless-dispenser-title" tabindex="-1">
