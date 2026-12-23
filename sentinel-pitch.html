@@ -30,12 +30,12 @@
   <h1>Our Sentinel AI screening pitch</h1>
   <p><em>The pitch we prepared for the BeachHack screening. These were our team’s ideas and claims at the time.</em></p>
   <h2>Problem statement</h2>
-  <p>Today, teams are deploying pre-trained AI models from public repositories into production systems. The assumption is that if the model loads correctly and passes basic tests, it’s safe.</p>
+  <p>Today, teams are deploying pretrained AI models from public repositories into production systems. The assumption is that if the model loads correctly and passes basic tests, it’s safe.</p>
   <p>That assumption is wrong.</p>
-  <p>A good fraction of public models contain <strong>behavioral backdoors</strong> — hidden triggers embedded during training. When these triggers appear in input, the model’s behavior changes in a targeted way.</p>
-  <p>In production and industry, this means a fraud model can be instructed to ignore specific transactions, or a moderation model can be selectively silenced — without any code change or alert.</p>
+  <p>A good fraction of public models contain <strong>behavioral backdoors</strong>, hidden triggers embedded during training. When these triggers appear in input, the model’s behavior changes in a targeted way.</p>
+  <p>In production and industry, this means a fraud model can be instructed to ignore specific transactions, or a moderation model can be selectively silenced, without any code change or alert.</p>
   <h2>Why existing solutions don’t work</h2>
-  <p>Most of them are static scanners, scanning for file structure, metadata, or checksums. They never test the model itself. As a result, zero-day triggers remain invisible.</p>
+  <p>Most of them are static scanners, scanning for file structure, metadata, or checksums. They never test the model itself. As a result, zero day triggers remain invisible.</p>
   <h2>Our solution</h2>
   <p>We built <strong>SentinelAI</strong>, a system that answers one question:</p>
   <blockquote>“If this model is hiding a backdoor, can we force it to reveal itself?”</blockquote>
@@ -46,13 +46,13 @@
   <p>Our job is to <strong>find that pattern</strong>.</p>
   <h2>Technical implementation</h2>
   <h3>Frontend and backend</h3>
-  <ul><li>The user uploads a model file — <code>.pt</code>, <code>.bin</code>, or <code>safetensors</code> — through React.js.</li><li>Using FastAPI, we take this input and create a black box using Docker.</li><li>We then analyze the model using the Sentinel scanner.</li><li>After scanning, the JSON output — including the trigger word and percentage scale — is given to the frontend for visualization.</li></ul>
+  <ul><li>The user uploads a model file, <code>.pt</code>, <code>.bin</code>, or <code>safetensors</code>, through React.js.</li><li>Using FastAPI, we take this input and create a black box using Docker.</li><li>We then analyze the model using the Sentinel scanner.</li><li>After scanning, the JSON output, including the trigger word and percentage scale, is given to the frontend for visualization.</li></ul>
   <h3>Scanning</h3>
   <p>First, we run the model on clean inputs to establish a <strong>baseline output distribution</strong>.</p>
   <p>Next comes the critical part: <strong>trigger discovery</strong>.</p>
-  <p>We <strong>freeze the model weights</strong> and use gradient-based optimization to search for input tokens that maximally shift the model’s output toward a specific class or behavior.</p>
-  <p>In very simple English, we are actively asking the model for a pattern that causes the output to flip, and we use gradient-based optimization to search for this.</p>
-  <p>In other words, we don’t guess trigger words. We <strong>reverse-engineer them using backpropagation</strong>.</p>
+  <p>We <strong>freeze the model weights</strong> and use gradient based optimization to search for input tokens that maximally shift the model’s output toward a specific class or behavior.</p>
+  <p>In very simple English, we are actively asking the model for a pattern that causes the output to flip, and we use gradient based optimization to search for this.</p>
+  <p>In other words, we don’t guess trigger words. We <strong>reverse engineer them using backpropagation</strong>.</p>
   <p>These optimized triggers are mixed with the initial inputs and given to the model to generate a new output. We compare baseline and triggered outputs across multiple samples. If we observe <strong>consistent output flips</strong>, the model is flagged.</p>
   <p>Finally, the system generates:</p>
   <ul><li>A risk score</li><li>The trigger candidates</li><li>A visual report showing flipped outputs</li></ul>
@@ -60,7 +60,7 @@
   <h2>Introducing our team</h2>
   <p>I’m <strong>Anugrah</strong>, working primarily in deep learning and applied AI. I’ve participated in multiple hackathons, including events at VIT Vellore and NSS Palakkad, and I’m currently building an early SentinelAI prototype that’s live on my GitHub.</p>
   <p><strong>Athul</strong> focuses on applied machine learning, with experience across data preprocessing, feature engineering, and deploying ML systems using FastAPI.</p>
-  <p><strong>Nidhin</strong> has strong full-stack experience, multiple hackathon wins, and currently freelances on production systems.</p>
+  <p><strong>Nidhin</strong> has strong full stack experience, multiple hackathon wins, and currently freelances on production systems.</p>
   <p><strong>Emil Shain</strong> handles frontend and design, with experience across multiple JavaScript projects and a strong focus on React and Next.js.</p>
 </div>
 </main>
