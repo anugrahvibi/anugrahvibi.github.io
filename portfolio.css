@@ -272,8 +272,8 @@ html[data-theme="dark"] .timeline-c {
 .timeline-c a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 
 .timeline-story-page { display: none; scroll-margin-top: 92px; }
-.timeline-story-page:target { display: block; }
-.timeline-c:has(.timeline-story-page:target) .timeline-c-index { display: none; }
+.timeline-story-page:target, .timeline-story-page:has(> span:target) { display: block; }
+.timeline-c:has(.timeline-story-page:target, .timeline-story-page > span:target) .timeline-c-index { display: none; }
 .timeline-c-date { margin: 24px 0 8px; font-size: .875rem; }
 .timeline-story-page h1 { margin: 0 0 24px; text-align: left; }
 .timeline-story-page a { overflow-wrap: anywhere; }
