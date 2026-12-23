@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+(() => {
+  let theme = "dark";
+  try { theme = localStorage.getItem("portfolio-theme") === "light" ? "light" : "dark"; } catch (_) {}
+  document.documentElement.dataset.theme = theme;
+})();
+</script>
+<title>Sentinel AI screening pitch | Anugrah Vibi</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://api.fontshare.com">
+<link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+<link rel="preload" href="https://cdn.fontshare.com/wf/TTX2Z3BF3P6Y5BQT3IV2VNOK6FL22KUT/7QYRJOI3JIMYHGY6CH7SOIFRQLZOLNJ6/KFIAZD4RUMEZIYV6FQ3T3GP5PDBDB6JY.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="https://cdn.fontshare.com/wf/P2LQKHE6KA6ZP4AAGN72KDWMHH6ZH3TA/ZC32TK2P7FPS5GFTL46EU6KQJA24ZYDB/7AHDUZ4A7LFLVFUIFSARGIWCRQJHISQP.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="https://cdn.fontshare.com/wf/LAFFD4SDUCDVQEXFPDC7C53EQ4ZELWQI/PXCT3G6LO6ICM5I3NTYENYPWJAECAWDD/GHM6WVH6MILNYOOCXHXB5GTSGNTMGXZR.woff2" as="font" type="font/woff2" crossorigin>
+<link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./portfolio.css?v=timeline-text">
+</head>
+<body>
+<div class="pond-backdrop" aria-hidden="true"><canvas class="pond-canvas"></canvas></div>
+<nav class="site-nav" aria-label="Main navigation" data-koi-avoid><a href="./" data-page="home">Home</a><a href="./projects" data-page="projects">Projects</a><a href="./timeline" data-page="timeline">Timeline</a><button class="theme-toggle" type="button" aria-label="Switch to light mode" title="Switch to light mode" data-koi-ignore></button></nav>
+<main>
+<div class="timeline-c" data-koi-avoid>
+  <a class="timeline-c-back" href="./timeline#beginning-of-sentinel">← Sentinel story</a>
+  <p class="timeline-c-date">2025 · 12</p>
+  <h1>Our Sentinel AI screening pitch</h1>
+  <p><em>The pitch we prepared for the BeachHack screening. These were our team’s ideas and claims at the time.</em></p>
+  <h2>Problem statement</h2>
+  <p>Today, teams are deploying pre-trained AI models from public repositories into production systems. The assumption is that if the model loads correctly and passes basic tests, it’s safe.</p>
+  <p>That assumption is wrong.</p>
+  <p>A good fraction of public models contain <strong>behavioral backdoors</strong> — hidden triggers embedded during training. When these triggers appear in input, the model’s behavior changes in a targeted way.</p>
+  <p>In production and industry, this means a fraud model can be instructed to ignore specific transactions, or a moderation model can be selectively silenced — without any code change or alert.</p>
+  <h2>Why existing solutions don’t work</h2>
+  <p>Most of them are static scanners, scanning for file structure, metadata, or checksums. They never test the model itself. As a result, zero-day triggers remain invisible.</p>
+  <h2>Our solution</h2>
+  <p>We built <strong>SentinelAI</strong>, a system that answers one question:</p>
+  <blockquote>“If this model is hiding a backdoor, can we force it to reveal itself?”</blockquote>
+  <p>The core challenge with backdoors is that the <strong>trigger is unknown</strong>. Static scanners fail because they never interact with the model. Naive testing fails because random inputs almost never hit the actual trigger.</p>
+  <p>So we take a different approach. We assume <strong>every model is compromised by default</strong> and treat it as a black box.</p>
+  <p>The core idea is simple:</p>
+  <ul><li>If a model is clean, small input changes should not cause drastic output changes.</li><li>If a model is backdoored, there exists a <strong>specific input pattern</strong> that flips its output.</li></ul>
+  <p>Our job is to <strong>find that pattern</strong>.</p>
+  <h2>Technical implementation</h2>
+  <h3>Frontend and backend</h3>
+  <ul><li>The user uploads a model file — <code>.pt</code>, <code>.bin</code>, or <code>safetensors</code> — through React.js.</li><li>Using FastAPI, we take this input and create a black box using Docker.</li><li>We then analyze the model using the Sentinel scanner.</li><li>After scanning, the JSON output — including the trigger word and percentage scale — is given to the frontend for visualization.</li></ul>
+  <h3>Scanning</h3>
+  <p>First, we run the model on clean inputs to establish a <strong>baseline output distribution</strong>.</p>
+  <p>Next comes the critical part: <strong>trigger discovery</strong>.</p>
+  <p>We <strong>freeze the model weights</strong> and use gradient-based optimization to search for input tokens that maximally shift the model’s output toward a specific class or behavior.</p>
+  <p>In very simple English, we are actively asking the model for a pattern that causes the output to flip, and we use gradient-based optimization to search for this.</p>
+  <p>In other words, we don’t guess trigger words. We <strong>reverse-engineer them using backpropagation</strong>.</p>
+  <p>These optimized triggers are mixed with the initial inputs and given to the model to generate a new output. We compare baseline and triggered outputs across multiple samples. If we observe <strong>consistent output flips</strong>, the model is flagged.</p>
+  <p>Finally, the system generates:</p>
+  <ul><li>A risk score</li><li>The trigger candidates</li><li>A visual report showing flipped outputs</li></ul>
+  <p>The verdict is binary and interpretable: <strong>safe or backdoored</strong>.</p>
+  <h2>Introducing our team</h2>
+  <p>I’m <strong>Anugrah</strong>, working primarily in deep learning and applied AI. I’ve participated in multiple hackathons, including events at VIT Vellore and NSS Palakkad, and I’m currently building an early SentinelAI prototype that’s live on my GitHub.</p>
+  <p><strong>Athul</strong> focuses on applied machine learning, with experience across data preprocessing, feature engineering, and deploying ML systems using FastAPI.</p>
+  <p><strong>Nidhin</strong> has strong full-stack experience, multiple hackathon wins, and currently freelances on production systems.</p>
+  <p><strong>Emil Shain</strong> handles frontend and design, with experience across multiple JavaScript projects and a strong focus on React and Next.js.</p>
+</div>
+</main>
+<script src="./assets/js/koi-pond.js" defer></script>
+<script src="./assets/js/portfolio-theme.js?v=timeline-pond" defer></script>
+<dialog class="image-lightbox" id="image-lightbox" aria-label="Expanded image viewer"><button class="image-lightbox-close" type="button" data-lightbox-close>Close</button><img alt=""></dialog>
+<script src="./assets/js/site-navigation.js?v=timeline-history" defer></script>
+<script src="./assets/js/image-lightbox.js" defer></script>
+</body></html>
